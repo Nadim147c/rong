@@ -1,0 +1,16 @@
+[shorturls]
+
+[all_follow]
+nixpkgs = "nixpkgs"
+
+[inputs.nixpkgs]
+url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz"
+
+[inputs.nixpkgs-unstable]
+url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
+
+[inputs.hjem]
+url = "https://flakehub.com/f/feel-co/hjem/0.*"
+
+[inputs.home-manager]
+url = "https://flakehub.com/f/nix-community/home-manager/0.2611.*"
