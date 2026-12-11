@@ -16,14 +16,19 @@
       perSystem = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
     in
     {
-      packages = perSystem (pkgs: {
+      packages = perSystem (pkgs: rec {
         default = pkgs.callPackage ./nix/package.nix { };
+        rong = default;
       });
 
-      homeModules.rong = import ./nix/home-module.nix self;
-      homeModules.default = self.homeModules.rong;
+      homeModules = rec {
+        rong = import ./home-module.nix self;
+        default = rong;
+      };
 
-      hjemModules.rong = import ./nix/hjem-module.nix self;
-      hjemModules.default = self.hjemModules.rong;
+      hjemModules = rec {
+        rong = import ./hjem-module.nix self;
+        default = rong;
+      };
     };
 }
