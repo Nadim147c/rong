@@ -22,12 +22,12 @@
       });
 
       homeModules = rec {
-        rong = import ./home-module.nix self;
+        rong = import ./nix/home-module.nix self;
         default = rong;
       };
 
       hjemModules = rec {
-        rong = import ./hjem-module.nix self;
+        rong = import ./nix/hjem-module.nix self;
         default = rong;
       };
     };

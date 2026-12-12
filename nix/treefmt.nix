@@ -58,19 +58,28 @@ in
     "prettier"
   ] (lib.const { enable = true; });
 
-  settings.formatter = {
-    gofix = {
-      includes = [ "*.go" ];
-      options = [ "fix" ];
-      stdin-options = [ ];
-      command = "${passGoPackages "${pkgs.go}/bin/go"}";
+  settings = {
+    excludes = [ ".tack/*" ];
+    formatter = {
+      gotest = {
+        includes = [ "*.go" ];
+        options = [ "test" ];
+        stdin-options = [ ];
+        command = "${passGoPackages "${pkgs.go}/bin/go"}";
+      };
+      gofix = {
+        includes = [ "*.go" ];
+        options = [ "fix" ];
+        stdin-options = [ ];
+        command = "${passGoPackages "${pkgs.go}/bin/go"}";
+      };
+      govet = {
+        includes = [ "*.go" ];
+        options = [ "vet" ];
+        stdin-options = [ ];
+        command = "${passGoPackages "${pkgs.go}/bin/go"}";
+      };
+      golangci-lint.command = lib.mkForce "${passGoPackages "${pkgs.golangci-lint}/bin/golangci-lint"}";
     };
-    govet = {
-      includes = [ "*.go" ];
-      options = [ "vet" ];
-      stdin-options = [ ];
-      command = "${passGoPackages "${pkgs.go}/bin/go"}";
-    };
-    golangci-lint.command = lib.mkForce "${passGoPackages "${pkgs.golangci-lint}/bin/golangci-lint"}";
   };
 }

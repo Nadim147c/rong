@@ -27,6 +27,10 @@
         default = pkgs.callPackage ./package.nix { };
         rong = default;
         treefmt = (inputs.treefmt.lib.evalModule pkgs ./treefmt.nix).config.build.wrapper;
+        nix-rev-sync = pkgs.writers.writeNuBin "nix-rev-sync" /* nu */ ''
+          let tack_url = open ./.tack/pins.lock.json | get nixpkgs.url
+          nix flake lock --override-input nixpkgs $tack_url
+        '';
       });
 
       devShells = perSystem (pkgs: rec {
