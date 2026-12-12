@@ -1,34 +1,18 @@
-name: Go Tests
+name: Lint, Test and Build using nix
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "cmd/**"
-      - "internal/**"
-      - "templates/**"
-      - "*.go"
-      - "go.*"
   pull_request:
-    branches: [main]
-    paths:
-      - "cmd/**"
-      - "internal/**"
-      - "templates/**"
-      - "*.go"
-      - "go.*"
-
-permissions:
-  contents: read
-  pull-requests: read
+  push:
+    branches:
+      - main
 
 jobs:
-  test:
+  nix-builds:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v6
+      - uses: NixOS/nix-installer-action@main
+      - uses: Mic92/hestia@v2
 
       - name: Set up Go
         uses: actions/setup-go@v5
@@ -37,21 +21,14 @@ jobs:
           go-version-file: go.mod
           cache-dependency-path: go.sum
 
-      - name: Download dependencies
+      - name: Go Mod Download
         run: go mod download
 
-      - name: Run Gofumpt
-        run: |
-          go install mvdan.cc/gofumpt@latest
-          gofumpt -d -e .
+      - name: Nix Run Formatters and Linters
+        run: nix run ./nix#treefmt -- --ci
 
-      - name: Golangci Lint
-        uses: golangci/golangci-lint-action@v9
-        with:
-          version: v2.6
+      - name: Nix Module check
+        run: nix flake check ./nix#
 
-      - name: Go Test
-        run: |
-          go vet ./...
-          go build ./...
-          go test ./...
+      - name: Nix Build
+        run: nix build
