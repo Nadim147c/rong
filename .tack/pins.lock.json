@@ -1,34 +1,41 @@
 {
-  "$declared": {
-    "hjem": "https://flakehub.com/f/feel-co/hjem/0.*",
-    "home-manager": "https://flakehub.com/f/nix-community/home-manager/0.2611.*",
-    "nixpkgs": "https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz",
-    "nixpkgs-unstable": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
-  },
-  "hjem": {
-    "type": "tarball",
-    "url": "https://api.flakehub.com/f/pinned/feel-co/hjem/0.1.498+rev-1b32026163d76a9a4c7825aaf0f1a350babb21d3/01a24f01-eba6-70d2-8bbe-5f31b34a5c83/source.tar.gz?rev=1b32026163d76a9a4c7825aaf0f1a350babb21d3&revCount=498",
-    "narHash": "sha256-Mg1C5oy6BBuDm9rPtVSLp0MtwaAvqhRV6kK5SMXQ1MU=",
-    "lastModified": 1796621857
-  },
-  "home-manager": {
-    "type": "tarball",
-    "url": "https://api.flakehub.com/f/pinned/nix-community/home-manager/0.2611.7657+rev-2020811f261f0a8257e5da64fcff740fb11e6b2e/01a25905-a643-7b63-8006-b68074715d64/source.tar.gz?rev=2020811f261f0a8257e5da64fcff740fb11e6b2e&revCount=7657",
-    "narHash": "sha256-xM7h7yqLkcKaEeRxS8BCQp1h+CJFV/e7UpSgYVuA8jc=",
-    "lastModified": 1796789873
-  },
-  "nixpkgs": {
-    "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.1731.4d32be5ef474/nixexprs.tar.xz?lastModified=1796759870&rev=4d32be5ef474bfdd57d7074c70e61e1f029b62af",
-    "rev": "4d32be5ef474bfdd57d7074c70e61e1f029b62af",
-    "narHash": "sha256-mmnEk77AphSjhcMOY7CCmtB/PfQIg0iNzMWOxLbOgO0=",
-    "lastModified": 1796759870
-  },
-  "nixpkgs-unstable": {
-    "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1139489.a349d4b3ce42/nixexprs.tar.xz?lastModified=1796840808&rev=a349d4b3ce421fa2a68b233bf13609665ebf0884",
-    "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
-    "narHash": "sha256-/BtPGTioJrhfoKmAmXocXl74Wx/yhWGm0HCiJ/Fvmmk=",
-    "lastModified": 1796840808
-  }
+    "$declared": {
+        "hjem": "https://flakehub.com/f/feel-co/hjem/0.*",
+        "home-manager": "https://flakehub.com/f/nix-community/home-manager/0.2611.*",
+        "nixpkgs": "https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz",
+        "nixpkgs-unstable": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz",
+        "treefmt": "https://flakehub.com/f/numtide/treefmt-nix/0.*"
+    },
+    "hjem": {
+        "type": "tarball",
+        "url": "https://api.flakehub.com/f/pinned/feel-co/hjem/0.1.498+rev-1b32026163d76a9a4c7825aaf0f1a350babb21d3/01a24f01-eba6-70d2-8bbe-5f31b34a5c83/source.tar.gz?rev=1b32026163d76a9a4c7825aaf0f1a350babb21d3&revCount=498",
+        "narHash": "sha256-Mg1C5oy6BBuDm9rPtVSLp0MtwaAvqhRV6kK5SMXQ1MU=",
+        "lastModified": 1796621857
+    },
+    "home-manager": {
+        "type": "tarball",
+        "url": "https://api.flakehub.com/f/pinned/nix-community/home-manager/0.2611.7659+rev-3be7d9ff828ecc71ea5f1228ccaa235e59c510a0/01a268c2-2267-7b92-bfeb-d0f29b12d991/source.tar.gz?rev=3be7d9ff828ecc71ea5f1228ccaa235e59c510a0&revCount=7659",
+        "narHash": "sha256-zybrwawu3muLEEEariE7Jb8cQQV/UyjmL5q3OzTJVmU=",
+        "lastModified": 1797053884
+    },
+    "nixpkgs": {
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.1731.4d32be5ef474/nixexprs.tar.xz?lastModified=1796759870&rev=4d32be5ef474bfdd57d7074c70e61e1f029b62af",
+        "rev": "4d32be5ef474bfdd57d7074c70e61e1f029b62af",
+        "narHash": "sha256-mmnEk77AphSjhcMOY7CCmtB/PfQIg0iNzMWOxLbOgO0=",
+        "lastModified": 1796759870
+    },
+    "nixpkgs-unstable": {
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1139489.a349d4b3ce42/nixexprs.tar.xz?lastModified=1796840808&rev=a349d4b3ce421fa2a68b233bf13609665ebf0884",
+        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+        "narHash": "sha256-/BtPGTioJrhfoKmAmXocXl74Wx/yhWGm0HCiJ/Fvmmk=",
+        "lastModified": 1796840808
+    },
+    "treefmt": {
+        "type": "tarball",
+        "url": "https://api.flakehub.com/f/pinned/numtide/treefmt-nix/0.1.701+rev-a6b1779a5e91ce6f4533c1dba3317c5f2d71510a/01a25427-c3da-7723-9a11-8c2d93da1645/source.tar.gz?rev=a6b1779a5e91ce6f4533c1dba3317c5f2d71510a&revCount=701",
+        "narHash": "sha256-2Q/NnIZQfZPvRPTXRUA0+3CCPJ8MvgqtYmSM3Q+wz0s=",
+        "lastModified": 1796708223
+    }
 }

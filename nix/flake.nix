@@ -5,7 +5,11 @@
     { self, ... }@args:
     let
       inputs = (import ./../.tack) { overrides = args.tackOverrides or { }; };
-      inherit (inputs) nixpkgs home-manager hjem;
+      inherit (inputs)
+        nixpkgs
+        home-manager
+        hjem
+        ;
 
       systems = [
         "x86_64-linux"
@@ -14,11 +18,15 @@
       ];
 
       perSystem = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
+
     in
     {
+      # formatter = perSystem (pkgs: treefmt.mkWrapper pkgs (pkgs (import ./treefmt.nix)));
+
       packages = perSystem (pkgs: rec {
         default = pkgs.callPackage ./package.nix { };
         rong = default;
+        treefmt = (inputs.treefmt.lib.evalModule pkgs ./treefmt.nix).config.build.wrapper;
       });
 
       devShells = perSystem (pkgs: rec {

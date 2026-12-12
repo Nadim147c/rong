@@ -29,6 +29,9 @@ compile os arch:
 version:
     @echo {{ version }}
 
+fmt:
+    nix run ./nix#treefmt
+
 lint:
     golangci-lint run ./...
 
