@@ -11,7 +11,10 @@ let
 in
 {
   imports = [
-    (import ./options.nix { inherit self pkgs lib; })
+    (import ./options.nix {
+      inherit self pkgs lib;
+      withWallpaper = false;
+    })
   ];
 
   config = mkIf cfg.enable {

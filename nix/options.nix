@@ -2,6 +2,7 @@
   self,
   lib,
   pkgs,
+  withWallpaper ? true,
   ...
 }:
 let
@@ -33,12 +34,6 @@ in
       description = "Rong package to use";
     };
 
-    wallpaper = mkOption {
-      type = nullOr types.path;
-      default = null;
-      description = "Wallpaper to use for generating color";
-    };
-
     templates = mkOption {
       type = attrsOf str;
       default = { };
@@ -66,6 +61,13 @@ in
         valueType;
       default = { };
       description = "Rong configuration settings";
+    };
+  }
+  // lib.optionalAttrs withWallpaper {
+    wallpaper = mkOption {
+      type = nullOr types.path;
+      default = null;
+      description = "Wallpaper to use for generating color";
     };
   };
 }

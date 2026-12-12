@@ -7,7 +7,6 @@
 let
   lib = pkgs.lib;
   system = pkgs.stdenv.hostPlatform.system;
-  sampleWallpaper = pkgs.writeText "wallpaper.png" "fake-wallpaper-data";
 
   nixosEval = nixpkgs.lib.nixosSystem {
     inherit system;
@@ -31,7 +30,6 @@ let
 
             programs.rong = {
               enable = true;
-              wallpaper = sampleWallpaper;
               settings = {
                 contrast = 0.5;
                 darkMode = true;
