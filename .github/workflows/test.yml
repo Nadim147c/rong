@@ -6,6 +6,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   nix-builds:
     runs-on: ubuntu-latest
@@ -24,10 +27,20 @@ jobs:
       - name: Go Mod Download
         run: go mod download
 
+      - name: Sync .tack pin and flake.lock pin
+        run: |
+          nix run ./nix#nix-rev-sync
+          git diff --exit-code
+
       - name: Nix Run Formatters and Linters
         run: nix run ./nix#treefmt -- --ci
 
-      - name: Nix Module check
+      - name: Nixo Output Module Chekc
+        run: |
+          nix eval .#homeModules.rong --apply builtins.isFunction
+          nix eval .#hjemModules.rong --apply builtins.isFunction
+
+      - name: Nix Module Check
         run: nix flake check ./nix#
 
       - name: Nix Build
