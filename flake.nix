@@ -1,5 +1,5 @@
 {
-  inputs.nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz";
+  inputs.nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz";
   outputs =
     {
       self,
@@ -16,15 +16,19 @@
       perSystem = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
     in
     {
-      packages = perSystem (pkgs: {
+      packages = perSystem (pkgs: rec {
         default = pkgs.callPackage ./nix/package.nix { };
+        rong = default;
       });
 
-      devShells = perSystem (pkgs: {
-        default = pkgs.callPackage ./shell.nix { };
-      });
+      homeModules = rec {
+        rong = import ./nix/home-module.nix self;
+        default = rong;
+      };
 
-      homeModules.rong = import ./nix/home-module.nix self;
-      homeModules.default = self.homeModules.rong;
+      hjemModules = rec {
+        rong = import ./nix/hjem-module.nix self;
+        default = rong;
+      };
     };
 }

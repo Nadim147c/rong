@@ -1,34 +1,21 @@
-name: Go Tests
+name: Lint, Test and Build using nix
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "cmd/**"
-      - "internal/**"
-      - "templates/**"
-      - "*.go"
-      - "go.*"
   pull_request:
-    branches: [main]
-    paths:
-      - "cmd/**"
-      - "internal/**"
-      - "templates/**"
-      - "*.go"
-      - "go.*"
+  push:
+    branches:
+      - main
 
 permissions:
   contents: read
-  pull-requests: read
 
 jobs:
-  test:
+  nix-builds:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v6
+      - uses: NixOS/nix-installer-action@v1.1.0
+      - uses: Mic92/hestia@v2
 
       - name: Set up Go
         uses: actions/setup-go@v5
@@ -37,21 +24,24 @@ jobs:
           go-version-file: go.mod
           cache-dependency-path: go.sum
 
-      - name: Download dependencies
+      - name: Go Mod Download
         run: go mod download
 
-      - name: Run Gofumpt
+      - name: Sync .tack pin and flake.lock pin
         run: |
-          go install mvdan.cc/gofumpt@latest
-          gofumpt -d -e .
+          nix run ./nix#nix-rev-sync
+          git diff --exit-code
 
-      - name: Golangci Lint
-        uses: golangci/golangci-lint-action@v9
-        with:
-          version: v2.6
+      - name: Nix Run Formatters and Linters
+        run: nix run ./nix#treefmt -- --ci
 
-      - name: Go Test
+      - name: Nix Output Module Chekc
         run: |
-          go vet ./...
-          go build ./...
-          go test ./...
+          nix eval .#homeModules.rong --apply builtins.isFunction
+          nix eval .#hjemModules.rong --apply builtins.isFunction
+
+      - name: Nix Module Check
+        run: nix flake check ./nix#
+
+      - name: Nix Build
+        run: nix build
